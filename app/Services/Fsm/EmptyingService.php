@@ -591,8 +591,8 @@ class EmptyingService
         $application = Application::findOrFail($emptying->application_id);
         $containment = Containment::findOrFail($application->containment_id);
         // houses
-        $folderPathBuildJpg = public_path('/storage/emptyings/houses/' . $application->bin . '.jpg');
-        $folderPathBuildJpeg = public_path('/storage/emptyings/houses/' . $application->bin . '.jpeg');
+        $folderPathBuildJpg = storage_path('app/public/emptyings/houses/' . $application->bin . '.jpg');
+        $folderPathBuildJpeg = storage_path('app/public/emptyings/houses/' . $application->bin . '.jpeg');
         $imagePathBuildJpg = 'storage/emptyings/houses/' . $application->bin . '.jpg';
         $imagePathBuildJpeg = 'storage/emptyings/houses/' . $application->bin . '.jpeg';
         if (file_exists($folderPathBuildJpg) == true) {
@@ -606,9 +606,9 @@ class EmptyingService
             $labelNameBuild = "No House Image";
         }
         // receipt
-        $folderPathReceipt = public_path('/storage/emptyings/receipts/' . $emptying->receipt_image);
+        $folderPathReceipt = storage_path('app/public/emptyings/receipts/' . $emptying->receipt_image);
         $imagePathReceipt = 'storage/emptyings/receipts/' . $emptying->receipt_image;
-        if (file_exists($folderPathReceipt) == true) {
+        if ($emptying->receipt_image && is_file($folderPathReceipt)) {
             $imageReceiptSrc = asset($imagePathReceipt);
         } else {
             $imageReceiptSrc = false;
