@@ -11,8 +11,8 @@ use BenSampo\Enum\Enum;
  */
 final class LicStatus extends Enum
 {
-
-    const No =   false;
-    const Yes =   true;
-
+    const No = false;
+    const Yes = true;
+    const Unknown = null;
+    //added Unknown option to handle cases where the license status is not determined or not provided. (this was after sql injection issue solved on VAPT )
 }
